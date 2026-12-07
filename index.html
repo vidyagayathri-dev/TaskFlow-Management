@@ -101,7 +101,9 @@
                             id="allCount"></span></button><button data-filter="active">Active <span
                             id="activeCount"></span></button><button data-filter="completed">Completed <span
                             id="completedCount"></span></button></div>
-                <div><select id="projectFilter">
+                <div class="toolbar-tools"><button id="boardToggle" class="secondary" type="button">Board
+                        view</button><button id="exportCsv" class="secondary" type="button">↓ Export CSV</button><select
+                        id="projectFilter">
                         <option value="all">All projects</option>
                     </select><select id="sort">
                         <option value="due">Due date</option>
@@ -111,6 +113,7 @@
             </div>
             <article class="panel" id="taskPanel">
                 <div id="allTasks"></div>
+                <div id="taskBoard" class="board hidden"></div>
                 <div id="empty" class="empty hidden"><b>✓</b>
                     <h2>Nothing on your list</h2>
                     <p>Try changing your filters or add a new task.</p><button class="secondary" data-new>Create a
@@ -164,6 +167,16 @@
                     <div id="breakdown"></div>
                 </article>
             </div>
+            <div class="columns">
+                <article class="panel"><small class="label">PRIORITY MIX</small>
+                    <h2>Tasks by priority</h2>
+                    <div id="priorityChart"></div>
+                </article>
+                <article class="panel"><small class="label">WEEKLY ACTIVITY</small>
+                    <h2>Completed this week</h2>
+                    <div id="weeklyChart"></div>
+                </article>
+            </div>
         </section>
         <section id="settings" class="view">
             <div class="heading">
@@ -194,9 +207,19 @@
                     placeholder="What needs to get done?" required></label><label>Description
                 <small>Optional</small><textarea id="description" rows="3"
                     placeholder="Add a little more context..."></textarea></label>
+            <div class="form-row"><label>Category<select id="category">
+                        <option>Work</option>
+                        <option>Study</option>
+                        <option>Personal</option>
+                        <option>Health</option>
+                        <option>Finance</option>
+                        <option>Other</option>
+                    </select></label><label>Labels <small>Comma-separated</small><input id="labels"
+                        placeholder="urgent, review, follow-up"></label></div>
             <div class="form-row"><label>Project<select id="taskProject"></select></label><label>Due date<input id="due"
                         type="date"></label></div>
-            <div class="form-row"><label>Priority<select id="priority">
+            <div class="form-row"><label>Reminder <small>Optional date & time</small><input id="reminder"
+                        type="datetime-local"></label><label>Priority<select id="priority">
                         <option>low</option>
                         <option selected>medium</option>
                         <option>high</option>
