@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="TaskFlow task management workspace">
+    <title>TaskFlow — Work, organised</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar"><a class="brand" href="#" data-view="overview"><b>▥</b>
+            taskflow<span>.</span></a><small class="label">WORKSPACE</small>
+        <nav><button class="nav active" data-view="overview">◫　 Overview</button><button class="nav"
+                data-view="tasks">☷　 My tasks <i id="navCount">0</i></button><button class="nav" data-view="calendar">▦　
+                Calendar</button><button class="nav" data-view="insights">◴　 Insights</button></nav>
+        <div class="divider"></div><small class="label">PROJECTS <button id="addProject" class="plus">+</button></small>
+        <div id="projectList"></div>
+        <div class="sidebar-bottom">
+            <div class="tip"><b>✦ Small steps add up.</b>
+                <p>Focus on what matters today. Progress follows.</p>
+            </div><button class="nav" data-view="settings">⚙　 Settings</button>
+            <div class="user"><b>TF</b><span>Personal workspace<small>Local workspace</small></span></div>
+        </div>
+    </aside>
+    <main>
+        <header><button id="menu" class="menu">☰</button>
+            <div class="crumb">Workspace　/　<strong id="crumb">Overview</strong></div>
+            <div class="head-actions"><input id="search" placeholder="⌕  Search tasks..."
+                    aria-label="Search tasks"><button id="theme" class="icon">◐</button><b class="avatar">TF</b></div>
+        </header>
+        <section id="overview" class="view active">
+            <div class="heading">
+                <div><small class="label">YOUR WORKSPACE</small>
+                    <h1>Good work starts <em>here.</em></h1>
+                    <p>A clear view of your priorities, progress, and what’s next.</p>
+                </div><button class="primary" data-new>＋ New task</button>
+            </div>
+            <div class="stats">
+                <article><small>Tasks completed</small><b id="doneStat">0</b>
+                    <p>✓ Keep your momentum going</p>
+                </article>
+                <article><small>In progress</small><b id="activeStat">0</b>
+                    <p>Tasks waiting for your focus</p>
+                </article>
+                <article><small>Due today</small><b id="todayStat">0</b>
+                    <p>Make today count</p>
+                </article>
+                <article><small>Overdue</small><b id="lateStat">0</b>
+                    <p>A little attention needed</p>
+                </article>
+            </div>
+            <div class="columns">
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><small class="label">STAY ON TRACK</small>
+                            <h2>Today’s focus</h2>
+                        </div><button class="link" data-view="tasks">View all →</button>
+                    </div>
+                    <div id="todayTasks"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-head">
+                        <div><small class="label">YOUR MOMENTUM</small>
+                            <h2>Completion rate</h2>
+                        </div>
+                    </div>
+                    <div class="ring-wrap">
+                        <div class="ring" id="ring"><b id="rate">0%</b></div>
+                        <div>
+                            <p>Completed <b id="doneCount">0</b></p>
+                            <p>Remaining <b id="remainingCount">0</b></p>
+                        </div>
+                    </div>
+                    <p class="note">✦ Every completed task is progress. Keep going.</p>
+                </article>
+            </div>
+            <article class="panel">
+                <div class="panel-head">
+                    <div><small class="label">BIG PICTURE</small>
+                        <h2>Project overview</h2>
+                    </div><button class="link" data-view="tasks">Explore tasks →</button>
+                </div>
+                <div class="project-cards" id="projectCards"></div>
+            </article>
+        </section>
+        <section id="tasks" class="view">
+            <div class="heading">
+                <div><small class="label">YOUR WORK, IN ONE PLACE</small>
+                    <h1>My <em>tasks.</em></h1>
+                    <p>Capture it, organise it, and move it forward.</p>
+                </div><button class="primary" data-new>＋ New task</button>
+            </div>
+            <div class="toolbar">
+                <div class="filters"><button class="selected" data-filter="all">All <span
+                            id="allCount"></span></button><button data-filter="active">Active <span
+                            id="activeCount"></span></button><button data-filter="completed">Completed <span
+                            id="completedCount"></span></button></div>
+                <div><select id="projectFilter">
+                        <option value="all">All projects</option>
+                    </select><select id="sort">
+                        <option value="due">Due date</option>
+                        <option value="priority">Priority</option>
+                        <option value="recent">Recently added</option>
+                    </select></div>
+            </div>
+            <article class="panel" id="taskPanel">
+                <div id="allTasks"></div>
+                <div id="empty" class="empty hidden"><b>✓</b>
+                    <h2>Nothing on your list</h2>
+                    <p>Try changing your filters or add a new task.</p><button class="secondary" data-new>Create a
+                        task</button>
+                </div>
+            </article>
+        </section>
+        <section id="calendar" class="view">
+            <div class="heading">
+                <div><small class="label">PLAN AHEAD</small>
+                    <h1>Task <em>calendar.</em></h1>
+                    <p>See what’s coming up and plan your workload.</p>
+                </div><button class="primary" data-new>＋ New task</button>
+            </div>
+            <article class="panel">
+                <div class="cal-head"><button id="prev">‹</button>
+                    <h2 id="month"></h2><button id="next">›</button><button id="today">Today</button>
+                </div>
+                <div class="calendar" id="calendarGrid"></div>
+            </article>
+            <article class="panel"><small class="label">COMING UP</small>
+                <h2>Upcoming deadlines</h2>
+                <div id="upcoming"></div>
+            </article>
+        </section>
+        <section id="insights" class="view">
+            <div class="heading">
+                <div><small class="label">MEASURE YOUR MOMENTUM</small>
+                    <h1>Work <em>insights.</em></h1>
+                    <p>A snapshot of how your work is moving.</p>
+                </div>
+            </div>
+            <div class="stats three">
+                <article><small>Total tasks</small><b id="totalInsight">0</b>
+                    <p>Across all projects</p>
+                </article>
+                <article><small>Completion rate</small><b id="rateInsight">0%</b>
+                    <p>Completed / total</p>
+                </article>
+                <article><small>High priority open</small><b id="highInsight">0</b>
+                    <p>Tasks to prioritise</p>
+                </article>
+            </div>
+            <div class="columns">
+                <article class="panel"><small class="label">TASK BREAKDOWN</small>
+                    <h2>Status overview</h2>
+                    <div id="bars"></div>
+                </article>
+                <article class="panel"><small class="label">WHERE WORK HAPPENS</small>
+                    <h2>By project</h2>
+                    <div id="breakdown"></div>
+                </article>
+            </div>
+        </section>
+        <section id="settings" class="view">
+            <div class="heading">
+                <div><small class="label">MAKE IT YOURS</small>
+                    <h1>Workspace <em>settings.</em></h1>
+                    <p>Manage your local TaskFlow experience.</p>
+                </div>
+            </div>
+            <article class="panel settings">
+                <div><span><b>Appearance</b><small>Choose light or dark mode.</small></span><button id="theme2"
+                        class="secondary">Toggle theme</button></div>
+                <div><span><b>Local data</b><small>Tasks and projects are saved in this browser.</small></span><i
+                        class="saved">● Saved locally</i></div>
+                <div><span><b>Restore sample workspace</b><small>Reload the example projects and
+                            tasks.</small></span><button id="restore" class="secondary">Restore samples</button></div>
+                <div><span><b>Clear workspace</b><small>Remove all tasks and projects from this
+                            browser.</small></span><button id="clear" class="danger">Clear all data</button></div>
+            </article>
+        </section>
+    </main>
+    <div id="modal" class="backdrop hidden">
+        <form id="taskForm" class="modal">
+            <div class="modal-head">
+                <div><small class="label">TASK DETAILS</small>
+                    <h2 id="modalTitle">Create a task</h2>
+                </div><button type="button" class="close" data-close>×</button>
+            </div><input type="hidden" id="taskId"><label>Task name<input id="title" maxlength="100"
+                    placeholder="What needs to get done?" required></label><label>Description
+                <small>Optional</small><textarea id="description" rows="3"
+                    placeholder="Add a little more context..."></textarea></label>
+            <div class="form-row"><label>Project<select id="taskProject"></select></label><label>Due date<input id="due"
+                        type="date"></label></div>
+            <div class="form-row"><label>Priority<select id="priority">
+                        <option>low</option>
+                        <option selected>medium</option>
+                        <option>high</option>
+                    </select></label><label>Status<select id="status">
+                        <option value="active">Active</option>
+                        <option value="completed">Completed</option>
+                    </select></label></div>
+            <div class="modal-actions"><button type="button" class="secondary" data-close>Cancel</button><button
+                    class="primary">Save task</button></div>
+        </form>
+    </div>
+    <div id="projectModal" class="backdrop hidden">
+        <form id="projectForm" class="modal small">
+            <div class="modal-head">
+                <h2>New project</h2><button type="button" class="close" data-pclose>×</button>
+            </div><label>Project name<input id="projectName" maxlength="40" required
+                    placeholder="e.g. Website refresh"></label><label>Colour<select id="projectColor">
+                    <option value="purple">Lavender</option>
+                    <option value="green">Sage</option>
+                    <option value="orange">Apricot</option>
+                    <option value="pink">Rose</option>
+                </select></label>
+            <div class="modal-actions"><button type="button" class="secondary" data-pclose>Cancel</button><button
+                    class="primary">Create project</button></div>
+        </form>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="assets/app.js"></script>
+</body>
+
+</html>
